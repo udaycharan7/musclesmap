@@ -401,6 +401,20 @@ details.fold ol{padding-left:20px}details.fold li{margin:6px 0;line-height:1.45}
 .scan .go{background:var(--car);color:#fff}
 @media (max-width:480px){.lf{grid-template-columns:repeat(2,minmax(0,1fr))}.lf .dt{grid-column:1/-1}.bars button{grid-template-columns:6.5em minmax(0,1fr) 4em}.wk dd{font-size:18px}}
 @media (max-width:900px){.panel{padding:22px 0 0}}
+.tour{position:fixed;inset:0;z-index:60}
+.tour .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,10,14,.74);outline:2px solid var(--car);outline-offset:2px;transition:top .25s,left .25s,width .25s,height .25s;pointer-events:none}
+.tour .card{position:fixed;left:50%;transform:translateX(-50%);width:min(92vw,360px);background:var(--bg);color:var(--ink);border-radius:16px;padding:16px 16px 10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tour .card.mid{top:50%;transform:translate(-50%,-50%)}
+.tour .stp{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--car);margin:0 0 4px}
+.tour h3{margin:0 0 6px;font-family:Literata,Georgia,serif;font-weight:600;font-size:20px;line-height:1.2}
+.tour p.tx{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--mute)}
+.tour .bar{display:flex;align-items:center;gap:6px}
+.tour .dots{flex:1;display:flex;gap:5px}.tour .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.tour .dots i.on{background:var(--car)}
+.tour button{min-height:44px;padding:0 16px;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;border:0;cursor:pointer}
+.tour .skip{background:none;color:var(--mute)}.tour .back{background:none;color:var(--ink)}
+.tour .next{background:var(--car);color:#fff}
+.tour [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.tour .hole{transition:none}}
 </style>
   <aside class="panel" id="panel"></aside>
 <nav class="tabbar" aria-label="Sections"><button type="button" data-tab="muscle"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a2 2 0 1 0 0 .01"/><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5h14M12 8.5v6M9.5 21l2.5-6.5 2.5 6.5M7 8.5l-1 5M17 8.5l1 5"/></svg></i>Body</button><button type="button" data-tab="plans"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17.5h6"/></svg></i>Plans</button><button type="button" data-tab="log"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></i>Log</button><button type="button" data-tab="food"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M8 11c0-3 2-5 4-6M12 11c.5-2.5 2.5-4 5-4.5"/></svg></i>Food</button><button type="button" data-tab="profile"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></i>Profile</button></nav>
@@ -1511,8 +1525,8 @@ function renderProfile(){const P=LOG.prof,since=addDays(today(),-6),wk=new Set(L
    <li>${inst==='yes'?'<button type="button" data-install="1">Install app on this phone<span>Add to home screen ›</span></button>':`<div>Install app<span>${inst==='installed'?'Installed':'Use Chrome ⋮ menu → Install app'}</span></div>`}</li></ul>
   <h3>Backup</h3><p class="fine" style="margin:0 0 8px">Everything is stored only on this phone. Export a backup now and then; import it on a new phone.</p>
   <ul class="prow"><li><button type="button" data-export="1">Export backup<span>Downloads a .json file ›</span></button></li><li><label>Import backup<span>Choose file ›</span><input type="file" id="imp" accept=".json,application/json"></label></li></ul>
-  <h3>Guides and info</h3><ul class="prow"><li><a href="exercises.html">Exercise guides<span>All 88, step by step ›</span></a></li><li><a href="muscles.html">Muscle guides<span>What each muscle does ›</span></a></li><li><a href="about.html">About<span>›</span></a></li><li><a href="privacy.html">Privacy policy<span>›</span></a></li><li><a href="terms.html">Terms and disclaimer<span>›</span></a></li><li><a href="contact.html">Contact<span>›</span></a></li></ul>
-  <p class="fine">Workout Muscle Map · version 15 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
+  <h3>Guides and info</h3><ul class="prow"><li><button type="button" onclick="startTour()">Take the app tour<span>2 min ›</span></button></li><li><a href="exercises.html">Exercise guides<span>All 88, step by step ›</span></a></li><li><a href="muscles.html">Muscle guides<span>What each muscle does ›</span></a></li><li><a href="about.html">About<span>›</span></a></li><li><a href="privacy.html">Privacy policy<span>›</span></a></li><li><a href="terms.html">Terms and disclaimer<span>›</span></a></li><li><a href="contact.html">Contact<span>›</span></a></li></ul>
+  <p class="fine">Workout Muscle Map · version 16 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
 const P0=()=>LOG.plan&&PLM[LOG.plan.id]?LOG.plan:null;
 function setView(v){if(S.ex)stopEx(true);S.view=v;if(v==='plans'){PS.open=null;PS.browse=false}renderPanel();if(window.__onView)window.__onView();
   if(innerWidth<900)scrollTo({top:0});else if(v!=='muscle')panel.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1950,6 +1964,42 @@ if(location.search.includes('debug'))window.__mm={tips:id=>tipsFor(EXM[id]),join
 $('#msg').hidden=true;
 selectMus(S.mus,true);
 {const q=new URLSearchParams(location.search),dx=q.get('ex'),dm=q.get('m');if(dx&&EXM[dx]){selectMus(EXM[dx].p[0],true);startEx(EXM[dx])}else if(dm&&MUS[dm])selectMus(dm,true)}
+/* ---------- first-visit tour ---------- */
+const TOUR=[
+ {t:'Welcome to Muscle Map',x:'See which muscles every exercise works, learn good form, and log your training. This quick tour takes 30 seconds.'},
+ {t:'Tap any muscle',x:'Tap a muscle on the body to see what it does and the exercises that train it. Drag to turn the body, pinch to zoom.',el:()=>$('#viewer'),v:'muscle'},
+ {t:'Watch exercises in 3D',x:'Pick an exercise to watch it move, with the working muscles lit up and form tips as it plays. Then log your sets.',el:()=>{const b=document.querySelector('#panel [data-ex]');return b&&b.closest('li')},v:'muscle'},
+ {t:'Follow a plan',x:'Choose a ready plan for the gym, dumbbells or no equipment, or build your own. Today’s workout shows up here.',el:()=>vis('.tabbar [data-tab=plans]')||vis('#plans')},
+ {t:'Track your progress',x:'Your log shows every set, your weekly sets per muscle and your personal bests.',el:()=>vis('.tabbar [data-tab=log]')||vis('#mylog')},
+ {t:'Log your food',x:'Track calories and protein with nearly a thousand Indian foods, or scan a packet’s barcode.',el:()=>vis('.tabbar [data-tab=food]')||vis('#food')},
+ {t:'Your data stays on this phone',x:'Nothing is uploaded. Use Profile → Export now and then to keep a backup. You can replay this tour from Profile.',el:()=>vis('.tabbar [data-tab=profile]')||vis('#profile')}
+];
+function vis(q){const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'?e:null}
+let TI=0,tourEl=null;
+function startTour(){if(S.ex)stopEx(true);if(S.view!=='muscle')setView('muscle');TI=0;
+  if(!tourEl){tourEl=document.createElement('div');tourEl.className='tour';tourEl.setAttribute('role','dialog');tourEl.setAttribute('aria-modal','true');tourEl.setAttribute('aria-labelledby','tourT');
+    tourEl.innerHTML='<div class="hole"></div><div class="card"><p class="stp" id="tourN"></p><h3 id="tourT"></h3><p class="tx" id="tourX"></p><div class="bar"><span class="dots"></span><button type="button" class="skip">Skip</button><button type="button" class="back">Back</button><button type="button" class="next"></button></div></div>';
+    tourEl.querySelector('.skip').onclick=endTour;tourEl.querySelector('.back').onclick=()=>tourGo(TI-1);tourEl.querySelector('.next').onclick=()=>TI<TOUR.length-1?tourGo(TI+1):endTour();
+    tourEl.addEventListener('keydown',e=>{if(e.key==='Escape')endTour();if(e.key==='Tab'){const bs=[...tourEl.querySelectorAll('button')].filter(b=>!b.hidden);const i=bs.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();bs[bs.length-1].focus()}else if(!e.shiftKey&&i===bs.length-1){e.preventDefault();bs[0].focus()}}});
+    addEventListener('resize',()=>{if(tourEl.isConnected)tourPlace()})}
+  document.body.appendChild(tourEl);tourGo(0)}
+function tourGo(i){TI=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[TI],q=s=>tourEl.querySelector(s);
+  if(st.v&&S.view!==st.v)setView(st.v);
+  q('#tourN').textContent=TI?`Step ${TI} of ${TOUR.length-1}`:'Quick tour';q('#tourT').textContent=st.t;q('#tourX').textContent=st.x;
+  q('.dots').innerHTML=TOUR.map((_,k)=>`<i class="${k===TI?'on':''}"></i>`).join('');
+  q('.skip').hidden=TI===TOUR.length-1;q('.back').hidden=TI===0;q('.next').textContent=TI===0?'Start tour':TI===TOUR.length-1?'Start exploring':'Next';
+  const el=st.el&&st.el();if(!el||el.closest('.tabbar')||el.closest('header'))scrollTo({top:0,behavior:'instant'});else{const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:'instant'})}
+  tourPlace();q('.next').focus()}
+function tourPlace(){const st=TOUR[TI],h=tourEl.querySelector('.hole'),c=tourEl.querySelector('.card'),el=st.el&&st.el();
+  c.style.top=c.style.bottom='';c.classList.remove('mid');
+  if(!el){Object.assign(h.style,{top:innerHeight/2+'px',left:innerWidth/2+'px',width:'0px',height:'0px',outlineColor:'transparent'});c.classList.add('mid');return}
+  const r=el.getBoundingClientRect(),pad=6,t=Math.max(4,r.top-pad),b=Math.min(innerHeight-4,r.bottom+pad);
+  Object.assign(h.style,{top:t+'px',left:Math.max(4,r.left-pad)+'px',width:Math.min(innerWidth-8,r.width+pad*2)+'px',height:(b-t)+'px',outlineColor:''});
+  const ch=c.offsetHeight||190,bar=(vis('.tabbar')?.offsetHeight||0)+12;
+  if(innerHeight-b-bar>=ch+12)c.style.top=(b+12)+'px';else if(t>=ch+12)c.style.bottom=(innerHeight-t+12)+'px';else c.style.bottom=bar+'px'}
+function endTour(){try{localStorage.setItem('mm.tour.v1','1')}catch(e){}tourEl&&tourEl.remove();scrollTo({top:0});document.querySelector('.tabbar [data-tab=muscle]')?.focus({preventScroll:true})}
+{let seen='1';try{seen=localStorage.getItem('mm.tour.v1')}catch(e){}const q=new URLSearchParams(location.search);
+ if(q.has('tour')||(!seen&&!q.get('ex')&&!q.get('m')&&!navigator.webdriver))setTimeout(startTour,600)}
 requestAnimationFrame(frame);
 }
 }
