@@ -66,7 +66,7 @@ button:focus-visible{outline:2px solid var(--car);outline-offset:2px}
 .player{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:12px;background:rgba(14,16,21,.82);border:1px solid rgba(255,255,255,.12);color:#eee9e2}
 .player[hidden]{display:none}
 .player .ftip{flex:1 1 100%;margin:0 0 2px;padding:0;background:none;border:0;box-shadow:none;position:static;font-size:14px;line-height:1.35;color:#f4f1ec;min-height:2.7em;display:flex;align-items:center;transition:opacity .25s}
-.player .ftip b{color:#ff8a92;font-weight:600;margin-right:6px;white-space:nowrap}
+.player .ftip b{flex:none;color:#ff8a92;font-weight:600;margin-right:8px;white-space:nowrap}
 .player .ftip.av b{color:#ffcf66}
 .player .ftip.fade{opacity:0}
 .player .nm{font-weight:600;flex:1 1 140px}
@@ -1526,7 +1526,7 @@ function renderProfile(){const P=LOG.prof,since=addDays(today(),-6),wk=new Set(L
   <h3>Backup</h3><p class="fine" style="margin:0 0 8px">Everything is stored only on this phone. Export a backup now and then; import it on a new phone.</p>
   <ul class="prow"><li><button type="button" data-export="1">Export backup<span>Downloads a .json file ›</span></button></li><li><label>Import backup<span>Choose file ›</span><input type="file" id="imp" accept=".json,application/json"></label></li></ul>
   <h3>Guides and info</h3><ul class="prow"><li><button type="button" onclick="startTour()">Take the app tour<span>2 min ›</span></button></li><li><a href="exercises.html">Exercise guides<span>All 88, step by step ›</span></a></li><li><a href="muscles.html">Muscle guides<span>What each muscle does ›</span></a></li><li><a href="about.html">About<span>›</span></a></li><li><a href="privacy.html">Privacy policy<span>›</span></a></li><li><a href="terms.html">Terms and disclaimer<span>›</span></a></li><li><a href="contact.html">Contact<span>›</span></a></li></ul>
-  <p class="fine">Workout Muscle Map · version 16 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
+  <p class="fine">Workout Muscle Map · version 17 · works offline. Food data: Indian Nutrient Databank (INDB) and Open Food Facts. Training guidance: ACSM 2026 resistance-training position stand.</p>`}
 const P0=()=>LOG.plan&&PLM[LOG.plan.id]?LOG.plan:null;
 function setView(v){if(S.ex)stopEx(true);S.view=v;if(v==='plans'){PS.open=null;PS.browse=false}renderPanel();if(window.__onView)window.__onView();
   if(innerWidth<900)scrollTo({top:0});else if(v!=='muscle')panel.scrollIntoView({behavior:'smooth',block:'start'})}
