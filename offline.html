@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're offline · Muscle Map</title>
+<meta name="theme-color" content="#14171d">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#ebe8e2);--mute:light-dark(#555b68,#a0a6b1);--car:light-dark(#c1121f,#ff5964)}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center}
+main{max-width:360px}
+img{width:88px;height:88px;border-radius:20px}
+h1{font:600 28px/1.2 Georgia,serif;margin:18px 0 8px}
+p{color:var(--mute);margin:0 0 22px}
+button{font:600 16px system-ui,sans-serif;background:var(--car);color:#fff;border:0;border-radius:999px;padding:13px 26px;min-height:48px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-192.png" alt="">
+<h1>You're offline</h1>
+<p>Muscle Map needs an internet connection. Your workouts and food diary are safe on this phone and will be here when you reconnect.</p>
+<button type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>addEventListener('online',()=>location.reload())</script>
+</body>
+</html>
