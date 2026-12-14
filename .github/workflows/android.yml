@@ -33,10 +33,13 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
       - name: Android SDK platform 37
-        run: sdkmanager "platforms;android-37" || true
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-37" || true
+          echo "sdk.dir=$ANDROID_HOME" > app/android/local.properties
 
       - name: Install and sync
         working-directory: app
