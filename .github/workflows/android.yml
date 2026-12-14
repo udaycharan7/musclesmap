@@ -1,0 +1,64 @@
+name: Android app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - android-app.tar.gz
+      - .github/workflows/android.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: android-app.tar.gz
+          sparse-checkout-cone-mode: false
+
+      - name: Unpack the app project
+        run: mkdir app && tar xzf android-app.tar.gz -C app
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android SDK platform 37
+        run: sdkmanager "platforms;android-37" || true
+
+      - name: Install and sync
+        working-directory: app
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: app/android
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/android/app/build/outputs/apk/release/app-release.apk MusclesMap.apk
+          gh release create "app-v1.0.${{ github.run_number }}" MusclesMap.apk \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" \
+            --title "Muscle Map Android app 1.0.${{ github.run_number }}" \
+            --notes "Android app for musclesmap.com with watch sync (steps, sleep, resting heart rate, active calories) through Health Connect. Download MusclesMap.apk below and open it on your Android phone to install."
